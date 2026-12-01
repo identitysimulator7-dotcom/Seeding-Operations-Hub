@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="KOL Seeding 项目、达人、价格返点、投流 KPI 与报告管理工作台">
+  <title>Seeding Operations Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span><strong>SEEDING</strong><small>OPERATIONS HUB</small></span></div>
+      <nav aria-label="主导航">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-view="projects"><span>□</span>Projects</button>
+        <p class="nav-label">EXECUTION</p>
+        <button class="nav-item" data-view="library"><span>♙</span>KOL Library</button>
+        <button class="nav-item" data-view="kol-sheet"><span>▤</span>执行 KOL 表</button>
+        <button class="nav-item" data-view="traffic"><span>⌁</span>投流与客户 KPI</button>
+        <button class="nav-item" data-view="reports"><span>◫</span>Reports</button>
+      </nav>
+      <div class="user-card"><span class="avatar">U</span><span><strong>当前用户</strong><small>Admin · 财务权限</small></span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow" id="breadcrumb">工作台 / Dashboard</p><h1 id="page-title">执行总览</h1></div>
+        <div class="top-actions"><button class="ghost">导入 Excel</button><button class="primary" data-open-project>＋ 新建项目</button></div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="welcome"><div><p class="eyebrow light">OPERATIONS OVERVIEW</p><h2>早上好，今天有 3 个示例风险项。</h2><p>当前页面全部为占位数据，用于确认产品结构与交互。</p></div><div class="date-badge"><strong>01</strong><span>DEC<br>2026</span></div></div>
+        <div class="stats">
+          <article><span>进行中项目</span><strong>—</strong><small class="up">等待项目数据</small></article>
+          <article><span>待确认达人</span><strong>—</strong><small>等待项目数据</small></article>
+          <article><span>预计返点利润率</span><strong>—</strong><small class="warn">等待价格数据</small></article>
+          <article><span>客户 KPI 达成率</span><strong>—</strong><small class="up">等待投流数据</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel project-panel"><div class="panel-head"><div><p class="eyebrow">ACTIVE PROJECTS</p><h3>项目进度</h3></div><button class="text-btn" data-nav="projects">查看全部</button></div><div id="project-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">ATTENTION</p><h3>待办与风险</h3></div><span class="pill red">3 项紧急</span></div>
+            <div class="alert-list">
+              <div class="alert"><b>!</b><span><strong>示例项目 A</strong><small>预计利润率低于内部 KPI</small></span><em>今天</em></div>
+              <div class="alert amber"><b>↗</b><span><strong>示例项目 B</strong><small>投流 CPM 连续两日高于目标</small></span><em>紧急</em></div>
+              <div class="alert blue"><b>✓</b><span><strong>示例项目 C</strong><small>部分达人待确认合作形式</small></span><em>明天</em></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="projects">
+        <div class="section-intro"><div><p class="eyebrow">PROJECT WORKSPACE</p><h2>以项目为主线管理完整执行</h2><p>Brief、达人名单、价格、投流 KPI 与报告都归档到同一个项目。</p></div><button class="primary large" data-open-project>＋ 新建项目</button></div>
+        <div class="filter-row"><button class="chip active">全部 8</button><button class="chip">进行中 6</button><button class="chip">待开始 1</button><button class="chip">已完成 1</button><label class="search">⌕ <input placeholder="搜索客户或项目"></label></div>
+        <div class="project-cards" id="project-cards"></div>
+      </section>
+
+      <section class="view" id="library">
+        <div class="section-intro compact"><div><p class="eyebrow">SHARED KOL DATABASE</p><h2>公共达人库</h2><p>保存长期复用的基础资料、默认价格返点与蒲公英表现数据。</p></div><div><button class="ghost">导入蒲公英 Excel</button><button class="primary">＋ 新增达人</button></div></div>
+        <div class="stats slim"><article><span>达人总数</span><strong>—</strong></article><article><span>本月更新</span><strong>—</strong></article><article><span>有返点记录</span><strong>—</strong></article><article><span>平均返点比例</span><strong>—</strong></article></div>
+        <div class="panel table-panel"><div class="table-tools"><label class="search wide">⌕ <input placeholder="搜索达人昵称、类型或主页链接"></label><button class="chip">平台：全部⌄</button><button class="chip">类型：全部⌄</button><button class="chip">更多筛选⌄</button></div>
+          <div class="table-wrap"><table><thead><tr><th>类型 / 达人</th><th>粉丝量</th><th>获赞量</th><th>平台裸价</th><th>返点</th><th>蒲公英预估</th><th>近30天非商单</th><th>近30天商单</th><th></th></tr></thead><tbody id="library-rows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="kol-sheet">
+        <div class="section-intro compact"><div><p class="eyebrow">PROJECT KOL EXECUTION</p><h2>执行 KOL 表</h2><p>项目内价格可以调整；系统自动计算对客报价、下单价格和返点。</p></div><select id="sheet-project"><option>示例项目 A</option><option>示例项目 B</option></select></div>
+        <div class="formula-banner"><span>自动计算规则</span><code>达人返点 = 裸价 × 返点比例</code><code>平台下单价 = 裸价 × 80%</code><code>剩余返点 = 裸价 × (返点比例 − 20%)</code><code>对客报价 = 裸价 × 94%</code></div>
+        <div class="panel table-panel"><div class="table-tools"><button class="primary">＋ 从达人库添加</button><button class="ghost">批量导入</button><span class="save-state">● 所有修改已保存</span></div><div class="table-wrap extra-wide"><table class="execution-table"><thead><tr><th>建联</th><th>种草产品</th><th>达人</th><th>粉丝 / 获赞</th><th>合作形式</th><th>平台裸价</th><th>对客报价</th><th>返点比例</th><th>达人返点</th><th>平台下单价</th><th>剩余返点</th><th>凭证</th></tr></thead><tbody id="execution-rows"></tbody></table></div></div>
+        <div class="summary-strip"><div><span>达人数量</span><strong>3</strong></div><div><span>对客报价合计</span><strong id="total-client">¥0</strong></div><div><span>平台下单合计</span><strong id="total-order">¥0</strong></div><div><span>预计剩余返点</span><strong id="total-rebate">¥0</strong></div><div><span>预计利润率</span><strong id="margin-rate">0%</strong></div></div>
+      </section>
+
+      <section class="view" id="traffic">
+        <div class="section-intro compact"><div><p class="eyebrow">TRAFFIC & CLIENT KPI</p><h2>投流监测与客户 KPI</h2><p>当前先呈现每日汇总、自然与投流拆分、达成率和异常提醒框架。</p></div><select><option>示例项目 A</option></select></div>
+        <div class="stats"><article><span>总曝光</span><strong>—</strong><small class="up">等待每日数据</small></article><article><span>自然曝光</span><strong>—</strong><small>等待每日数据</small></article><article><span>投流曝光</span><strong>—</strong><small>等待每日数据</small></article><article><span>已消耗</span><strong>—</strong><small>等待预算数据</small></article></div>
+        <div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">DAILY TREND</p><h3>每日曝光趋势</h3></div><div class="legend"><i></i>自然曝光 <i class="blue-dot"></i>投流曝光</div></div><div class="chart" id="trend-chart"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">KPI STATUS</p><h3>客户 KPI 达成</h3></div></div><div class="kpi-list"><div><span>曝光量 <em>等待设定目标</em></span><progress value="0" max="100"></progress><b>—</b></div><div><span>CPM <em>等待设定目标</em></span><progress value="0" max="100"></progress><b>—</b></div><div><span>CPE <em>等待设定目标</em></span><progress class="danger" value="0" max="100"></progress><b>—</b></div><div><span>CPC <em>等待设定目标</em></span><progress value="0" max="100"></progress><b>—</b></div></div></article></div>
+      </section>
+
+      <section class="view" id="reports">
+        <div class="section-intro"><div><p class="eyebrow">PROJECT REPORTS</p><h2>报告中心</h2><p>按项目保存阶段报告、结案报告、数据文件和历史版本。</p></div><button class="primary">＋ 新建 Report</button></div>
+        <div class="report-grid"><article class="report-card featured"><span class="report-icon">▥</span><p class="eyebrow light">FINAL REPORT</p><h3>示例项目 A</h3><p>项目结案报告 · 示例版本</p><div><span>V3</span><button>打开报告</button></div></article><article class="report-card"><span class="report-icon">▥</span><p class="eyebrow">WEEKLY REPORT</p><h3>示例项目 B</h3><p>第二周投流与内容表现</p><div><span>V2</span><button>查看</button></div></article><article class="report-card"><span class="report-icon">⇧</span><p class="eyebrow">UPLOAD</p><h3>上传已有报告</h3><p>支持 PDF、PPT、Excel</p><div><span>—</span><button>上传</button></div></article></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="project-dialog"><form method="dialog"><button class="close" aria-label="关闭">×</button><p class="eyebrow">CREATE PROJECT</p><h2>新建 Seeding 项目</h2><div class="form-grid"><label>项目名称<input placeholder="例如：冬日咖啡 Campaign"></label><label>客户 / 品牌<input placeholder="输入客户或品牌"></label><label>开始时间<input type="date"></label><label>结束时间<input type="date"></label><label class="full">项目负责人<input placeholder="选择负责人"></label><label class="full">客户 Brief 与基础资料<span class="upload">＋ 上传 PDF、PPT、Excel 或图片</span></label></div><div class="dialog-actions"><button class="ghost">取消</button><button class="primary">创建项目</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
