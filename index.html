@@ -17,7 +17,7 @@
         <button class="nav-item" data-view="projects"><span>□</span>Projects</button>
         <p class="nav-label">EXECUTION</p>
         <button class="nav-item" data-view="library"><span>♙</span>KOL Library</button>
-        <button class="nav-item" data-view="kol-sheet"><span>▤</span>执行 KOL 表</button>
+        <button class="nav-item" data-view="kol-sheet"><span>▤</span>项目 KOL 名单</button>
         <button class="nav-item" data-view="traffic"><span>⌁</span>投流与客户 KPI</button>
         <button class="nav-item" data-view="reports"><span>◫</span>Reports</button>
       </nav>
@@ -31,11 +31,11 @@
       </header>
 
       <section class="view active" id="dashboard">
-        <div class="welcome"><div><p class="eyebrow light">OPERATIONS OVERVIEW</p><h2>早上好，今天有 3 个示例风险项。</h2><p>当前页面全部为占位数据，用于确认产品结构与交互。</p></div><div class="date-badge"><strong>01</strong><span>DEC<br>2026</span></div></div>
+        <div class="welcome"><div><p class="eyebrow light">OPERATIONS OVERVIEW</p><h2>项目进度，一眼掌握</h2><p>当前为示例数据 · 真实项目数据接入后自动更新</p></div><div class="date-badge"><strong>OPS</strong><span>SEEDING<br>HUB</span></div></div>
         <div class="stats">
           <article><span>进行中项目</span><strong>—</strong><small class="up">等待项目数据</small></article>
           <article><span>待确认达人</span><strong>—</strong><small>等待项目数据</small></article>
-          <article><span>预计返点利润率</span><strong>—</strong><small class="warn">等待价格数据</small></article>
+          <article><span>项目预计利润率</span><strong>—</strong><small class="warn">等待价格数据</small></article>
           <article><span>客户 KPI 达成率</span><strong>—</strong><small class="up">等待投流数据</small></article>
         </div>
         <div class="dashboard-grid">
@@ -65,10 +65,15 @@
       </section>
 
       <section class="view" id="kol-sheet">
-        <div class="section-intro compact"><div><p class="eyebrow">PROJECT KOL EXECUTION</p><h2>执行 KOL 表</h2><p>项目内价格可以调整；系统自动计算对客报价、下单价格和返点。</p></div><select id="sheet-project"><option>示例项目 A</option><option>示例项目 B</option></select></div>
+        <div class="section-intro compact"><div><p class="eyebrow">PROJECT KOL WORKSPACE</p><h2>项目 KOL 名单</h2><p>对客选人、内部财务和执行进度分别查看。当前均为示例数据。</p></div><select id="sheet-project" aria-label="选择项目"><option>示例项目 A</option><option>示例项目 B</option></select></div>
+        <div class="sheet-tabs" role="tablist" aria-label="项目 KOL 视图"><button class="sheet-tab active" data-sheet-tab="client" role="tab" aria-selected="true">对客选人表</button><button class="sheet-tab" data-sheet-tab="finance" role="tab" aria-selected="false">内部财务测算</button><button class="sheet-tab" data-sheet-tab="execution" role="tab" aria-selected="false">执行进度</button></div>
+        <div class="sheet-pane active" id="client-pane"><div class="panel table-panel"><div class="panel-head"><div><h3>客户推荐名单</h3><p class="subline">客户可见字段 · 不包含返点、成本及利润</p></div><span class="pill">示例数据</span></div><div class="table-wrap extra-wide"><table><thead><tr><th>建联</th><th>种草产品</th><th>账号类型</th><th>达人昵称</th><th>主页</th><th>粉丝 / 获赞</th><th>合作形式</th><th>地区</th><th>对客报价</th><th>近30天非商单</th><th>近30天商单</th></tr></thead><tbody id="client-rows"></tbody></table></div></div></div>
+        <div class="sheet-pane" id="finance-pane">
         <div class="formula-banner"><span>自动计算规则</span><code>达人返点 = 裸价 × 返点比例</code><code>平台下单价 = 裸价 × 80%</code><code>剩余返点 = 裸价 × (返点比例 − 20%)</code><code>对客报价 = 裸价 × 94%</code></div>
-        <div class="panel table-panel"><div class="table-tools"><button class="primary">＋ 从达人库添加</button><button class="ghost">批量导入</button><span class="save-state">● 所有修改已保存</span></div><div class="table-wrap extra-wide"><table class="execution-table"><thead><tr><th>建联</th><th>种草产品</th><th>达人</th><th>粉丝 / 获赞</th><th>合作形式</th><th>平台裸价</th><th>对客报价</th><th>返点比例</th><th>达人返点</th><th>平台下单价</th><th>剩余返点</th><th>凭证</th></tr></thead><tbody id="execution-rows"></tbody></table></div></div>
-        <div class="summary-strip"><div><span>达人数量</span><strong>3</strong></div><div><span>对客报价合计</span><strong id="total-client">¥0</strong></div><div><span>平台下单合计</span><strong id="total-order">¥0</strong></div><div><span>预计剩余返点</span><strong id="total-rebate">¥0</strong></div><div><span>预计利润率</span><strong id="margin-rate">0%</strong></div></div>
+        <div class="panel table-panel"><div class="table-tools"><span class="pill">仅内部可见</span><span class="save-state">修改价格后即时重算 · 本版数据不保存</span></div><div class="table-wrap extra-wide"><table class="execution-table"><thead><tr><th>建联</th><th>种草产品</th><th>达人</th><th>粉丝 / 获赞</th><th>合作形式</th><th>平台裸价</th><th>对客报价</th><th>返点比例</th><th>达人返点</th><th>平台下单价</th><th>剩余返点</th><th>转账凭证</th><th>收款人</th></tr></thead><tbody id="execution-rows"></tbody></table></div></div>
+        <div class="summary-strip"><div><span>达人数量</span><strong>3</strong></div><div><span>KOL 对客报价</span><strong id="total-client">¥0</strong></div><div><span>平台下单合计</span><strong id="total-order">¥0</strong></div><div><span>预计剩余返点</span><strong id="total-rebate">¥0</strong></div><div><span>项目预计利润率</span><strong id="margin-rate">0%</strong></div></div>
+        <div class="finance-grid"><article class="panel finance-panel"><h3>对客报价汇总</h3><div><span>KOL 下单费用（平台裸价 × 94%）</span><strong id="quote-kol">¥0</strong></div><div><span>KOL 平台服务（平台裸价 × 10%）</span><strong id="quote-platform">¥0</strong></div><div><label for="product-cost">产品购买</label><input id="product-cost" type="number" min="0" value="0"></div><div><span>小计</span><strong id="quote-subtotal">¥0</strong></div><div><span>服务商服务费（小计 × 9.85%）</span><strong id="quote-agency">¥0</strong></div><div><span>税（税前总价 × 6%）</span><strong id="quote-tax">¥0</strong></div><div class="finance-total"><span>对客 TOTAL</span><strong id="quote-total">¥0</strong></div></article><article class="panel finance-panel internal"><h3>内部成本与利润</h3><div><span>平台下单费用（裸价 × 80%）</span><strong id="cost-order">¥0</strong></div><div><span>平台服务费（下单费用 × 10%）</span><strong id="cost-service">¥0</strong></div><div><span>下单过桥费（前两项之和 × 1%）</span><strong id="cost-bridge">¥0</strong></div><div><span>减：剩余返点</span><strong id="cost-rebate">¥0</strong></div><div class="finance-total"><span>成本总价</span><strong id="cost-total">¥0</strong></div><div><span>预计利润</span><strong id="profit-amount">¥0</strong></div><div><span>项目利润率</span><strong id="profit-rate">0%</strong></div></article></div></div>
+        <div class="sheet-pane" id="execution-pane"><div class="panel"><h3>执行进度</h3><p class="subline">达人确定合作后，按建联、寄样、脚本、审核、发布和数据回收追踪。</p><div class="table-wrap"><table><thead><tr><th>达人</th><th>合作形式</th><th>建联</th><th>寄样</th><th>脚本</th><th>审核</th><th>发布</th><th>数据回收</th></tr></thead><tbody id="milestone-rows"></tbody></table></div></div></div>
       </section>
 
       <section class="view" id="traffic">
